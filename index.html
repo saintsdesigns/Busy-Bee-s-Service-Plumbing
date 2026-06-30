@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Busy Bee's Service Plumbing | Fresno, CA</title>
+  <!-- Placeholder: Add meta description for SEO -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --anchor: #1c1a18;
+      --accent: #eab308;
+      --accent-hover: #ca8a04;
+      --light: #f5f2ed;
+      --warm-brown: #3d3832;
+      --white: #ffffff;
+      --text-dark: #1c1a18;
+      --text-muted: #565350;
+      --border: #d2cdc4;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+      --font-heading: 'Arial Black', 'Impact', 'Franklin Gothic Heavy', sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --max-width: 1200px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      font-size: 16px;
+      padding-bottom: 75px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .heavy {
+      font-family: var(--font-heading);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 65px 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: var(--anchor);
+      font-weight: 700;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 3px;
+      font-size: 1rem;
+      letter-spacing: 0.7px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 2px 8px rgba(234, 179, 8, 0.35);
+      text-align: center;
+    }
+    .btn:hover,
+    .btn:focus-visible {
+      background-color: var(--accent-hover);
+      color: var(--white);
+      outline: 2px solid var(--white);
+      outline-offset: 2px;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: var(--accent);
+      color: var(--anchor);
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--anchor);
+      color: var(--white);
+      padding: 14px 0;
+      border-bottom: 4px solid var(--accent);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    .phone-header {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.35rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .phone-header:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(rgba(28, 26, 24, 0.66), rgba(28, 26, 24, 0.72)),
+        url('https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=1200&q=80');
+      background-size: cover;
+      background-position: center 40%;
+      color: var(--white);
+      padding: 95px 0 85px;
+      text-align: center;
+      border-bottom: 5px solid var(--accent);
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      margin-bottom: 14px;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+    }
+    .hero .tagline {
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 32px;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      color: #e6e0d5;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .experience-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--anchor);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 35px;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 28px 20px 22px;
+      border-radius: 6px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--accent);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+    .service-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+    .service-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 7px;
+      color: var(--anchor);
+    }
+    .service-card p {
+      color: #4a4a4a;
+      font-size: 0.95rem;
+    }
+
+    /* Why Us */
+    .why-us {
+      background: #e8e3db;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .why-item {
+      background: var(--white);
+      padding: 24px 20px;
+      border-radius: 6px;
+      border-left: 5px solid var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .why-item h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    /* Reviews */
+    .reviews-wrapper {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      max-width: 820px;
+      margin: 30px auto 0;
+    }
+    .review-card {
+      border-bottom: 1px solid #ded8ce;
+      padding: 18px 0;
+    }
+    .review-card:last-child {
+      border-bottom: none;
+    }
+    .stars {
+      color: #eab308;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+    }
+    .reviewer {
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .review-meta {
+      color: #7a7064;
+      font-size: 0.85rem;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .gallery-item {
+      aspect-ratio: 4 / 3;
+      background-size: cover;
+      background-position: center;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      border: 3px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+      border-color: var(--accent);
+    }
+    .gallery-item .label {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      background: rgba(28, 26, 24, 0.85);
+      color: white;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 3px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .lightbox img {
+      max-width: 92%;
+      max-height: 82%;
+      border: 4px solid var(--white);
+      border-radius: 4px;
+    }
+    .close-lightbox {
+      position: absolute;
+      top: 22px;
+      right: 32px;
+      font-size: 3rem;
+      color: var(--white);
+      cursor: pointer;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    /* Service Area */
+    .map-placeholder {
+      background: #d9d2c5;
+      height: 260px;
+      margin: 25px auto 0;
+      max-width: 750px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      border: 2px dashed #8a7d6a;
+      color: #5c4e3a;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: var(--white);
+      padding: 30px 24px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      max-width: 640px;
+      margin: 28px auto 0;
+    }
+    .form-group {
+      margin-bottom: 17px;
+      text-align: left;
+    }
+    label {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 5px;
+      color: var(--anchor);
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #d4cdc3;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 1rem;
+      background: #fdfaf5;
+      transition: border 0.2s;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.1);
+    }
+
+    /* Sticky Mobile Bar */
+    .mobile-call-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--anchor);
+      padding: 10px 20px;
+      border-top: 3px solid var(--accent);
+      z-index: 1000;
+      text-align: center;
+    }
+    .mobile-call-bar a {
+      background: var(--accent);
+      color: var(--anchor);
+      font-weight: 800;
+      font-size: 1.15rem;
+      padding: 13px 28px;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--anchor);
+      color: #c3bdb3;
+      padding: 40px 0 28px;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+    .site-footer .footer-name {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+    .social-placeholders span {
+      margin: 0 10px;
+      color: #a09580;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .mobile-call-bar {
+        display: block;
+      }
+      body {
+        padding-bottom: 90px;
+      }
+      .header-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero {
+        padding: 65px 0 60px;
+      }
+    }
+    @media (min-width: 769px) {
+      .mobile-call-bar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">Busy Bee's <span>Service Plumbing</span></div>
+      <a href="tel:+15594439420" class="phone-header">📞 (559) 443-9420</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <!-- Placeholder: hero background is a stock plumbing photo from Unsplash; replace with real project hero image if desired -->
+  <section class="hero">
+    <div class="container">
+      <div class="experience-badge">🐝 Over 20 Years Serving Fresno</div>
+      <h1>Honest Work.<br>Bee-Lined to You.</h1>
+      <p class="tagline">Commercial & residential plumbing — drain cleaning, water heater repair, leak fixes & more. Brandon shows up fast with honest pricing and a craftsman's touch.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn">Get a Free Quote</a>
+        <a href="tel:+15594439420" class="btn btn-outline" style="color:var(--accent);border-color:var(--accent);">Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section id="services">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">Our <span class="accent-text">Services</span></h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🏢</div>
+          <h3>Commercial Plumbing</h3>
+          <p>Reliable plumbing solutions for small businesses — keeping your operations flowing with minimal downtime and honest pricing.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🪠</div>
+          <h3>Drain Cleaning</h3>
+          <p>Main sewer line clogs, slow drains, and backups cleared quickly — Brandon tackled a main line clog from house to city with expertise.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔥</div>
+          <h3>Water Heater Repair</h3>
+          <p>Prompt diagnostics and repairs for all water heater types — knowledgeable service that gets your hot water back fast.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💧</div>
+          <h3>Leak Fixes</h3>
+          <p>Leaky pipes, fixtures, and hidden water issues diagnosed and repaired — same-day service with no hidden costs or add-ons.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US SECTION -->
+  <section class="why-us" id="why-us">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">Why <span class="accent-text">Choose Us</span></h2>
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>⚡ 25 Minutes, Not 30</h3>
+          <p>Brandon said "give me 30 minutes" and showed up in 25. Same-day service, prompt callbacks, and a pro who respects your time.</p>
+        </div>
+        <div class="why-item">
+          <h3>💰 Price You're Quoted = Price You Pay</h3>
+          <p>The price given over the phone is the actual price charged — no hidden costs, no surprise add-ons, just honest plumbing.</p>
+        </div>
+        <div class="why-item">
+          <h3>🔧 Craftsman-Quality Work</h3>
+          <p>Consistently described as punctual, knowledgeable, thoughtful, and a true craftsman — over 20 years of mastery in every job.</p>
+        </div>
+        <div class="why-item">
+          <h3>🛡️ Licensed & Insured</h3>
+          <p>Fully licensed and insured for commercial and residential projects. <em>(Placeholder: insert license numbers if desired)</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOOGLE REVIEWS SECTION -->
+  <section id="reviews">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">What Our <span class="accent-text">Customers Say</span></h2>
+      <!-- Google Reviews Widget style block -->
+      <div class="reviews-wrapper">
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:22px; flex-wrap:wrap;">
+          <span style="font-size:2.6rem; font-weight:900;">⭐ 5.0</span>
+          <span style="color:#5c4e3a;">Perfect satisfaction — every customer gives Busy Bee the highest rating</span>
+        </div>
+
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Barber Jesus <span class="review-meta">· 7 reviews · 3 photos · 11 months ago</span></p>
+          <p style="margin-top:4px;">"Brandon is the best! I called him he said give me 30 minutes showed up in 25! He's a true pro honest plumber. With reasonable prices. I would highly recommend busy bee!!"</p>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Airplane Jayne <span class="review-meta">· Local Guide · 16 reviews · 5 months ago</span></p>
+          <p style="margin-top:4px;">"Brandon not only returned my call promptly, but also came to fix my problem the same day! He was prompt, knowledgeable, and professional. He will definitely be the ONLY plumber I will call!"</p>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Jodi weaver <span class="review-meta">· 2 reviews · 10 months ago</span></p>
+          <p style="margin-top:4px;">"Brandon was very professional, punctual and highly knowledgeable. We had a clog in the main sewer line from the house to the city line. He was able to clear the line thankfully! The price he gave me over the phone was the actual price he charged me without any hidden costs or any additional add ons like others so often do. I would highly recommend Busy Bee's Plumbing!"</p>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Edward Varela <span class="review-meta">· 3 reviews · 6 months ago</span></p>
+          <p style="margin-top:4px;">"Brandon is amazing fast and efficient highly recommend. If you want it done right trust he's good."</p>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Eva Bermudez <span class="review-meta">· 1 review · 4 months ago</span></p>
+          <p style="margin-top:4px;">"Brandon is very knowledgeable, dependable and most of all, very honest. He is my to go guy when I have any plumbing issues."</p>
+        </div>
+
+        <!-- Review 6 -->
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="reviewer">Michael Wanke <span class="review-meta">· 2 reviews · 5 months ago</span></p>
+          <p style="margin-top:4px;">"Brandon has performed work at our home twice and he's consistently: punctual, knowledgeable, thoughtful, and a craftsman."</p>
+        </div>
+      </div>
+      <!-- Placeholder: Insert live Google Place ID embed or review widget here for production -->
+    </div>
+  </section>
+
+  <!-- PROJECT GALLERY SECTION -->
+  <section id="gallery" style="background:#fff;">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">Project <span class="accent-text">Gallery</span></h2>
+      <p style="text-align:center; margin-bottom:8px; color:#5c4e3a;">Click any image to enlarge — <em>placeholder stock photos; swap with real project photos</em></p>
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Placeholder: all images are stock plumbing photos from Unsplash -->
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1585704032915-c3400ca199e7?w=400&q=80');">
+          <span class="label">Drain Cleaning</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=400&q=80');">
+          <span class="label">Water Heater Repair</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=400&q=80');">
+          <span class="label">Leak Fix</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&q=80');">
+          <span class="label">Commercial Job</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1507652313519-d4e9174996dd?w=400&q=80');">
+          <span class="label">Pipe Repair</span>
+        </div>
+        <div class="gallery-item" data-src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80" style="background-image:url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=400&q=80');">
+          <span class="label">Residential Service</span>
+        </div>
+      </div>
+    </div>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <span class="close-lightbox">&times;</span>
+      <img src="" alt="Project detail enlarged" id="lightboxImg">
+    </div>
+  </section>
+
+  <!-- SERVICE AREA SECTION -->
+  <section id="service-area" style="background:#e9e3d7;">
+    <div class="container" style="text-align:center;">
+      <h2 class="heavy" style="font-size:2rem;">Service <span class="accent-text">Area</span></h2>
+      <p style="font-size:1.2rem; max-width:600px; margin:14px auto;">Proudly serving <strong>commercial and residential properties throughout the Fresno, CA area</strong> — including Clovis and surrounding Central Valley communities. Call to confirm your location!</p>
+      <!-- Placeholder: Embedded Google Map will go here -->
+      <div class="map-placeholder">
+        🗺️ Google Map Embed Placeholder — insert real map iframe for production
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / QUOTE FORM SECTION -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="heavy" style="font-size:2.2rem; text-align:center;">Request a <span class="accent-text">Free Quote</span></h2>
+      <div class="contact-form">
+        <form id="quoteForm">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" required placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="(559) 555-0100">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label for="service">Service Needed *</label>
+            <select id="service" name="service" required>
+              <option value="">-- Select a service --</option>
+              <option value="Commercial Plumbing">Commercial Plumbing</option>
+              <option value="Drain Cleaning">Drain Cleaning</option>
+              <option value="Water Heater Repair">Water Heater Repair</option>
+              <option value="Leak Fixes">Leak Fixes</option>
+              <option value="Other / Emergency">Other / Emergency</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" name="message" rows="3" placeholder="Tell us what's going on — is this an emergency?"></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%;">Send My Request</button>
+          <p style="font-size:0.8rem; margin-top:10px; color:#8a7d6a; text-align:center;">This is a preview — form shows confirmation but does not send data yet.</p>
+        </form>
+        <div id="formConfirmation" style="display:none; background:#fef9e0; padding:22px; border-radius:8px; margin-top:22px; text-align:center; font-weight:700; color:#4a3a00;">
+          ✅ Thanks, your message was received (demo mode)! Brandon will buzz you back shortly.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY MOBILE CALL BAR -->
+  <div class="mobile-call-bar">
+    <a href="tel:+15594439420">📞 Tap to Call: (559) 443-9420</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-name">Busy Bee's Service Plumbing</p>
+      <p>📞 (559) 443-9420 | Fresno, CA</p>
+      <p style="font-size:0.9rem;">Serving commercial & residential properties throughout the Fresno area</p>
+      <div class="social-placeholders" style="margin:16px 0;">
+        <!-- Placeholder: real social media links -->
+        <span>🔗 Facebook (placeholder)</span>
+        <span>📷 Instagram (placeholder)</span>
+      </div>
+      <p style="font-size:0.8rem; margin-top:18px;">&copy; <span id="currentYear"></span> Busy Bee's Service Plumbing. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Dynamic copyright year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Lightbox functionality
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.querySelector('.close-lightbox');
+
+    galleryItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const src = item.getAttribute('data-src');
+        if (src) {
+          lightboxImg.src = src;
+          lightbox.style.display = 'flex';
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.style.display = 'none';
+    });
+
+    // Form demo submission
+    const form = document.getElementById('quoteForm');
+    const confirmation = document.getElementById('formConfirmation');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.style.display = 'none';
+      confirmation.style.display = 'block';
+      // Placeholder: wire up real form backend here (Formspree, PHP, etc.)
+    });
+  </script>
+
+  <!--
+    ==========================================
+    PLACEHOLDER / FINALIZATION CHECKLIST:
+    - Hero background image: currently Unsplash stock plumbing photo; replace with real project photo if desired.
+    - Gallery images (6): all Unsplash stock plumbing photos; swap with actual Busy Bee's project photos.
+    - Google Map in Service Area: replace placeholder div with real embedded Google Map iframe.
+    - Google Reviews widget: insert live Google Place ID or embed code for dynamic reviews.
+    - Social media links: replace placeholder text with real Facebook, Instagram URLs.
+    - License numbers: add if available (currently marked as placeholder).
+    - Form backend: connect to email service or CRM before going live.
+    ==========================================
+  -->
+</body>
+</html>
